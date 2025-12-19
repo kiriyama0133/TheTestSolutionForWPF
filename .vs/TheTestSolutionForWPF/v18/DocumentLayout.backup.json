@@ -1,0 +1,52 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\20742\\RiderProjects\\TheTestSolutionForWPF\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}|TheTestSolutionForWPF\\TheTestSolutionForWPF.csproj|c:\\users\\20742\\riderprojects\\thetestsolutionforwpf\\thetestsolutionforwpf\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}|TheTestSolutionForWPF\\TheTestSolutionForWPF.csproj|solutionrelative:thetestsolutionforwpf\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}|TheTestSolutionForWPF\\TheTestSolutionForWPF.csproj|c:\\users\\20742\\riderprojects\\thetestsolutionforwpf\\thetestsolutionforwpf\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}|TheTestSolutionForWPF\\TheTestSolutionForWPF.csproj|solutionrelative:thetestsolutionforwpf\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\20742\\RiderProjects\\TheTestSolutionForWPF\\TheTestSolutionForWPF\\App.xaml",
+              "RelativeDocumentMoniker": "TheTestSolutionForWPF\\App.xaml",
+              "ToolTip": "C:\\Users\\20742\\RiderProjects\\TheTestSolutionForWPF\\TheTestSolutionForWPF\\App.xaml",
+              "RelativeToolTip": "TheTestSolutionForWPF\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-12T13:02:48.526Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\20742\\RiderProjects\\TheTestSolutionForWPF\\TheTestSolutionForWPF\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "TheTestSolutionForWPF\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\20742\\RiderProjects\\TheTestSolutionForWPF\\TheTestSolutionForWPF\\MainWindow.xaml",
+              "RelativeToolTip": "TheTestSolutionForWPF\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-12T12:47:03.862Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

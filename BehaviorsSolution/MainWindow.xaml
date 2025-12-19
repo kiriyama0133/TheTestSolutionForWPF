@@ -1,0 +1,312 @@
+﻿<Window x:Class="BehaviorsSolution.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:local="clr-namespace:BehaviorsSolution"
+        mc:Ignorable="d"
+        Title="DataStateBehavior + VSM + FluidMoveBehavior Demo" Height="600" Width="1000">
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <!-- 定义导航项的数据模板 -->
+        <DataTemplate x:Key="NavigationItemTemplate">
+            <Border Padding="12,8" Margin="4" CornerRadius="6" 
+                    Background="Transparent" 
+                    BorderBrush="Transparent" 
+                    BorderThickness="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="BorderBrush" Value="#D0D0D0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" 
+                               Text="{Binding Icon}" 
+                               FontSize="20" 
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Title}" 
+                                   FontSize="14" 
+                                   FontWeight="SemiBold"
+                                   Foreground="#333"/>
+                        <TextBlock Text="{Binding Description}" 
+                                   FontSize="11" 
+                                   Foreground="#666"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+        
+        <!-- 收缩状态下的简化模板 -->
+        <DataTemplate x:Key="NavigationItemCollapsedTemplate">
+            <Border Padding="12" Margin="4" CornerRadius="6" 
+                    Background="Transparent" 
+                    BorderBrush="Transparent" 
+                    BorderThickness="1"
+                    HorizontalAlignment="Center">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                                <Setter Property="BorderBrush" Value="#D0D0D0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding Icon}" 
+                           FontSize="20" 
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"/>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- 左侧导航栏 -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- 主内容区 -->
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- 左侧导航栏容器 -->
+        <Border x:Name="NavigationBorder"
+                Grid.Column="0" 
+                Background="#2C3E50" 
+                BorderBrush="#1A252F" 
+                BorderThickness="0,0,1,0">
+            
+            <!-- 使用VisualStateManager定义展开和收缩状态 -->
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="NavigationStates">
+                    <!-- 展开状态 -->
+                    <VisualState x:Name="Expanded"/>
+                    
+                    <!-- 收缩状态 -->
+                    <VisualState x:Name="Collapsed"/>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            
+            <!-- 使用Style和DataTrigger根据IsNavigationExpanded设置宽度，并添加动画 -->
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Width" Value="250"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsNavigationExpanded}" Value="False">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                         To="60"
+                                                         Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseInOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                         To="250"
+                                                         Duration="0:0:0.3">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseInOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            
+            <!-- 使用DataStateBehavior根据IsNavigationExpanded切换VSM状态 -->
+            <i:Interaction.Behaviors>
+                <i:DataStateBehavior Binding="{Binding IsNavigationExpanded}"
+                                     Value="True"
+                                     TrueState="Expanded"
+                                     FalseState="Collapsed"/>
+            </i:Interaction.Behaviors>
+            
+            <StackPanel>
+                <!-- 切换按钮 -->
+                <Button Content="☰" 
+                        FontSize="18"
+                        Command="{Binding ToggleNavigationCommand}"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="15"
+                        HorizontalAlignment="Stretch"
+                        Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="0">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                            VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#34495E"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                
+                <!-- 导航ListBox，应用FluidMoveBehavior -->
+                <ListBox x:Name="NavigationListBox"
+                         ItemsSource="{Binding NavigationItems}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         SelectionMode="Single"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    
+                    <!-- 使用Style和DataTrigger根据IsNavigationExpanded设置宽度，并添加动画 -->
+                    <ListBox.Style>
+                        <Style TargetType="ListBox">
+                            <Setter Property="Width" Value="250"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsNavigationExpanded}" Value="False">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                                 To="60"
+                                                                 Duration="0:0:0.3">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CubicEase EasingMode="EaseInOut"/>
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                                 To="250"
+                                                                 Duration="0:0:0.3">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CubicEase EasingMode="EaseInOut"/>
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.Style>
+
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="ItemBorder"
+                                                Background="{TemplateBinding Background}"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="#3498DB"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="#34495E"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    
+                    <!-- 根据状态切换ItemTemplate -->
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Content="{Binding}">
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource NavigationItemTemplate}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DataContext.IsNavigationExpanded, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                                                <Setter Property="ContentTemplate" Value="{StaticResource NavigationItemCollapsedTemplate}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+        
+        <!-- 主内容区 -->
+        <Grid Grid.Column="1" Background="#ECF0F1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="DataStateBehavior + VSM + FluidMoveBehavior Demo" 
+                           FontSize="24" 
+                           FontWeight="Bold"
+                           Foreground="#2C3E50"
+                           Margin="20"/>
+                <TextBlock Text="点击左上角的 ☰ 按钮来展开/收缩导航栏" 
+                           FontSize="16" 
+                           Foreground="#7F8C8D"
+                           Margin="20,10"/>
+                <TextBlock Text="{Binding TextBlockString}" 
+                           FontSize="14" 
+                           Foreground="#95A5A6"
+                           Margin="20,5"/>
+                <TextBlock TextWrapping="Wrap" 
+                           MaxWidth="500"
+                           Margin="20,20"
+                           Foreground="#34495E"
+                           LineHeight="24">
+                    <Run Text="这个DEMO展示了如何使用："/>
+                    <LineBreak/>
+                    <Run Text="1. DataStateBehavior - 根据数据绑定值切换视觉状态"/>
+                    <LineBreak/>
+                    <Run Text="2. VisualStateManager (VSM) - 定义展开/收缩状态的动画"/>
+                    <LineBreak/>
+                    <Run Text="3. FluidMoveBehavior - 实现子元素的平滑位置过渡"/>
+                    <LineBreak/>
+                    <LineBreak/>
+                    <Run Text="点击按钮时，ListBox的Width会平滑过渡，同时导航项的内容也会根据展开/收缩状态切换显示。"/>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

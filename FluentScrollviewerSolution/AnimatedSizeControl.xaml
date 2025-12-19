@@ -1,0 +1,136 @@
+<UserControl x:Class="FluentScrollviewerSolution.AnimatedSizeControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:local="clr-namespace:FluentScrollviewerSolution"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <!-- 定义样式 -->
+        <Style TargetType="Border">
+            <Setter Property="Background" Value="#E3F2FD"/>
+            <Setter Property="BorderBrush" Value="#2196F3"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 控制面板 -->
+        <Border Grid.Row="0" Margin="10" Background="White" Padding="15">
+            <StackPanel>
+                <TextBlock Text="AnimatedSizeControl - 二阶缓动动画演示" 
+                           FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0" Text="目标宽度:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Slider Grid.Column="1" 
+                            x:Name="WidthSlider"
+                            Minimum="100" 
+                            Maximum="800" 
+                            Value="{Binding TargetWidth, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"
+                            VerticalAlignment="Center"
+                            Margin="0,0,20,0"/>
+                    <TextBlock Grid.Column="2" 
+                               Text="{Binding TargetWidth, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat='{}{0:F0}px'}"
+                               VerticalAlignment="Center"
+                               MinWidth="60"
+                               Margin="0,0,20,0"/>
+                    
+                    <TextBlock Grid.Column="3" Text="目标高度:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Slider Grid.Column="4" 
+                            x:Name="HeightSlider"
+                            Minimum="100" 
+                            Maximum="600" 
+                            Value="{Binding TargetHeight, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"
+                            VerticalAlignment="Center"
+                            Margin="0,0,20,0"/>
+                    <TextBlock Grid.Column="5" 
+                               Text="{Binding TargetHeight, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat='{}{0:F0}px'}"
+                               VerticalAlignment="Center"
+                               MinWidth="60"/>
+                </Grid>
+                
+                <TextBlock Margin="0,15,0,0" 
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Foreground="#666"
+                           LineHeight="20">
+                    <Run Text="拖动滑块改变目标宽度和高度，控件会自动使用二阶缓动动画平滑过渡到新尺寸。"/>
+                    <LineBreak/>
+                    <Run Text="动画持续时间为 0.2 秒，使用 CubicEase 缓动函数实现平滑的加速和减速效果。"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+        
+        <!-- 动画目标元素 -->
+        <Border Grid.Row="1" 
+                x:Name="AnimatedBorder"
+                Margin="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <!-- 使用 PropertyChangedTrigger 监听目标宽度和高度的变化 -->
+            <i:Interaction.Triggers>
+                <!-- 监听 TargetWidth 属性变化 -->
+                <i:PropertyChangedTrigger Binding="{Binding TargetWidth, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <local:AnimateToTargetSizeAction 
+                        TargetObject="{Binding ElementName=AnimatedBorder}"
+                        TargetWidth="{Binding TargetWidth, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        TargetHeight="{Binding TargetHeight, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Duration="0:0:0.4">
+                        <local:AnimateToTargetSizeAction.EasingFunction>
+                            <ElasticEase EasingMode="EaseOut" Oscillations="3" Springiness="5"/>
+                        </local:AnimateToTargetSizeAction.EasingFunction>
+                    </local:AnimateToTargetSizeAction>
+                </i:PropertyChangedTrigger>
+                
+                <!-- 监听 TargetHeight 属性变化 -->
+                <i:PropertyChangedTrigger Binding="{Binding TargetHeight, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <local:AnimateToTargetSizeAction 
+                        TargetObject="{Binding ElementName=AnimatedBorder}"
+                        TargetWidth="{Binding TargetWidth, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        TargetHeight="{Binding TargetHeight, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Duration="0:0:0.4">
+                        <local:AnimateToTargetSizeAction.EasingFunction>
+                            <ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="3"/>
+                        </local:AnimateToTargetSizeAction.EasingFunction>
+                    </local:AnimateToTargetSizeAction>
+                </i:PropertyChangedTrigger>
+            </i:Interaction.Triggers>
+            
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="动画目标元素" 
+                           FontSize="24" 
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+                <TextBlock Text="{Binding ElementName=AnimatedBorder, Path=Width, StringFormat='宽度: {0:F0}px'}"
+                           FontSize="16"
+                           HorizontalAlignment="Center"
+                           Margin="0,5"/>
+                <TextBlock Text="{Binding ElementName=AnimatedBorder, Path=Height, StringFormat='高度: {0:F0}px'}"
+                           FontSize="16"
+                           HorizontalAlignment="Center"
+                           Margin="0,5"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
+
