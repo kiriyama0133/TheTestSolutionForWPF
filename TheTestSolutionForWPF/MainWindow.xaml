@@ -1,0 +1,151 @@
+﻿<Window x:Class="TheTestSolutionForWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:behaviors="clr-namespace:TheTestSolutionForWPF.Behaviors"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TheTestSolutionForWPF"
+        xmlns:view="clr-namespace:TheTestSolutionForWPF.Views"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Title="MainWindow" Height="550" Width="900">
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <DoubleAnimation x:Key="SpringAnim">
+            <DoubleAnimation.EasingFunction>
+                <ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="2"/>
+            </DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <Border HorizontalAlignment="Stretch" x:Name="BorderRight" CornerRadius="10" Background="White" BorderThickness="0">
+        <Grid MouseDown="Grid_MouseDown">
+            <Button Command="{x:Static local:ExitAppCommand.Instance}" 
+                    Style="{StaticResource CloseButtonStyle}"
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Top"
+                    Margin="0 10 10 0"
+                    Width="30" 
+                    Height="30"
+                    Panel.ZIndex="100"/>
+        <Border Panel.ZIndex="11" x:Name="BorderLeft" Width="300" HorizontalAlignment="Left" CornerRadius="5 0 0 5" Background="{StaticResource PrimaryGradientBrush}">
+            <Grid>
+                <Canvas>
+                    <Polygon Points="50, 20 180,140 0,220" Fill="{StaticResource DecorationBrush}" HorizontalAlignment="Left" Canvas.Left="40" VerticalAlignment="Top" Canvas.Top="10"/>
+                    <Ellipse Width="40" Height="40" Fill="{StaticResource EllipseBrush}" RenderTransformOrigin="1.135,-5.281" Canvas.Left="627.098" Canvas.Top="88.325"/>
+                    <Path Fill="{StaticResource DecorationBrush}" Height="1" Canvas.Left="375.479" Stretch="Fill" Canvas.Top="1.325" Width="1">
+                        <Path.Data>
+                            <PathGeometry Figures="M375.47891,1.3252459"/>
+                        </Path.Data>
+                    </Path>
+                </Canvas>
+                
+                <StackPanel Orientation="Vertical" Margin="0 50 0 0">
+                    <TextBlock Text="Sign Up" Style="{StaticResource TitleText}"/>
+                    <TextBlock Text="Enter your personal info and create new account to connect us" Opacity="0.8" 
+                               Margin="20 30"
+                               Style="{StaticResource NormalText}"/>
+                    <Button x:Name="SignUpButton" Content="Sign Up" Style="{StaticResource Button}" Margin="0 0 0 10">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <behaviors:AnimationDoubleAction 
+                                    PropertyName="Width" 
+                                    TargetObject="{x:Reference BorderLeft}"
+                                    To="400" 
+                                    Animation="{StaticResource SpringAnim}"
+                                    Duration="0:0:0.5"/>
+                                <behaviors:AnimateGridLengthAction To="5" TargetObject="{Binding ElementName=ColLeft}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                    <Button Content="Login" Style="{StaticResource Button}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <behaviors:AnimationDoubleAction 
+                                    PropertyName="Width" 
+                                    TargetObject="{Binding ElementName=BorderLeft}"
+                                    Animation="{StaticResource SpringAnim}"
+                                    To="300" 
+                                    Duration="0:0:0.5"/>
+                                <behaviors:AnimateGridLengthAction To="3" TargetObject="{Binding ElementName=ColLeft}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
+                    <CheckBox x:Name="ToggleCheck" Content="Show Card" IsChecked="True" />
+                    <view:ContentWrapper IsActive="{Binding IsChecked, ElementName=ToggleCheck}">
+                        <Border Background="#333" CornerRadius="8" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="Hello Spring!" Foreground="White" FontSize="18"/>
+                                <Button Content="Click Me" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </view:ContentWrapper>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <Border Panel.ZIndex="10" HorizontalAlignment="Stretch" CornerRadius="0 5 5 0" Background="{StaticResource WhiteBrush}">
+            <Grid>
+                <!-- Decorative Background Elements -->
+                <Canvas>
+                    <!-- Large circle in top right -->
+                    <Ellipse Width="200" Height="200" Fill="{StaticResource RightDecorationBrush1}" 
+                             Canvas.Right="50" Canvas.Top="-50" Opacity="0.6"/>
+                    
+                    <!-- Medium circle in middle right -->
+                    <Ellipse Width="150" Height="150" Fill="{StaticResource RightDecorationBrush2}" 
+                             Canvas.Right="100" Canvas.Top="150" Opacity="0.5"/>
+                    
+                    <!-- Small circles scattered -->
+                    <Ellipse Width="80" Height="80" Fill="{StaticResource RightDecorationBrush3}" 
+                             Canvas.Left="50" Canvas.Top="100" Opacity="0.4"/>
+                    <Ellipse Width="60" Height="60" Fill="{StaticResource RightDecorationBrush1}" 
+                             Canvas.Left="200" Canvas.Top="300" Opacity="0.5"/>
+                    
+                    <!-- Decorative triangles -->
+                    <Polygon Points="0,0 80,0 40,60" Fill="{StaticResource RightDecorationBrush3}" 
+                             Canvas.Left="500" Canvas.Top="350" Opacity="0.4" RenderTransformOrigin="0.5,0.5">
+                        <Polygon.RenderTransform>
+                            <RotateTransform Angle="-30"/>
+                        </Polygon.RenderTransform>
+                    </Polygon>
+                    
+                    <!-- Curved decorative paths -->
+                    <Path Fill="{StaticResource RightDecorationBrush1}" Opacity="0.3" Canvas.Left="100" Canvas.Top="200">
+                        <Path.Data>
+                            <PathGeometry>
+                                <PathFigure StartPoint="0,0">
+                                    <QuadraticBezierSegment Point1="50,50" Point2="100,0"/>
+                                    <QuadraticBezierSegment Point1="50,-50" Point2="0,0"/>
+                                </PathFigure>
+                            </PathGeometry>
+                        </Path.Data>
+                    </Path>
+                    
+                    <Path Fill="{StaticResource RightDecorationBrush2}" Opacity="0.25" Canvas.Left="300" Canvas.Top="100">
+                        <Path.Data>
+                            <PathGeometry>
+                                <PathFigure StartPoint="0,50">
+                                    <ArcSegment Size="30,30" SweepDirection="Clockwise" Point="50,50"/>
+                                    <ArcSegment Size="30,30" SweepDirection="Counterclockwise" Point="0,50"/>
+                                </PathFigure>
+                            </PathGeometry>
+                        </Path.Data>
+                    </Path>
+                </Canvas>
+                <!-- Content -->
+                <StackPanel x:Name="ContentBorder" VerticalAlignment="Center" Margin="350 0 0 0">
+                    <TextBlock Text="Sign in to App" Foreground="{StaticResource AccentTextBrush}" Style="{StaticResource TitleText}"/>
+                    <TextBlock Text="Welcome To UCB Platform" Foreground="{StaticResource AccentTextBrush}" Style="{StaticResource TitleText}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        </Grid>
+    </Border>
+</Window>

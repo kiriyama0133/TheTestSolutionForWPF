@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TheTestSolutionForWPF", "TheTestSolutionForWPF\TheTestSolutionForWPF.csproj", "{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItemControlsSolution", "ItemControlsSolution\ItemControlsSolution.csproj", "{F974D548-93C4-4C7D-90BA-E77E00A1A55E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BehaviorsSolution", "BehaviorsSolution\BehaviorsSolution.csproj", "{952F0762-BD70-450A-B835-6DC8AE47CE19}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FluentScrollviewerSolution", "FluentScrollviewerSolution\FluentScrollviewerSolution.csproj", "{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2EE2C700-4C26-4FB2-BB0A-2A82E5F9D633}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F974D548-93C4-4C7D-90BA-E77E00A1A55E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F974D548-93C4-4C7D-90BA-E77E00A1A55E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F974D548-93C4-4C7D-90BA-E77E00A1A55E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F974D548-93C4-4C7D-90BA-E77E00A1A55E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{952F0762-BD70-450A-B835-6DC8AE47CE19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{952F0762-BD70-450A-B835-6DC8AE47CE19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{952F0762-BD70-450A-B835-6DC8AE47CE19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{952F0762-BD70-450A-B835-6DC8AE47CE19}.Release|Any CPU.Build.0 = Release|Any CPU
+		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
