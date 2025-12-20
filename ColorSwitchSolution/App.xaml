@@ -1,0 +1,15 @@
+﻿<Application x:Class="ColorSwitchSolution.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ColorSwitchSolution"
+             StartupUri="MainWindow.xaml"
+             Startup="OnStartup">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 默认加载浅色主题 -->
+                <ResourceDictionary Source="/ColorSwitchSolution;component/Themes/LightTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

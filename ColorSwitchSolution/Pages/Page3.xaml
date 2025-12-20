@@ -1,0 +1,44 @@
+<UserControl x:Class="ColorSwitchSolution.Pages.Page3"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="{DynamicResource BackgroundBrush}">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="页面 3 - 占位页面" 
+                       FontSize="24" 
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource ForegroundBrush}"
+                       Margin="0,0,0,20"/>
+            
+            <Border Padding="20" 
+                    Margin="0,0,0,15"
+                    CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="这是第三个占位页面，用于未来的 Demo 实现。" 
+                               FontSize="14"
+                               Foreground="{DynamicResource ForegroundBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,15"/>
+                    
+                    <Button Content="示例按钮" 
+                            Width="150"
+                            Margin="0,10,0,0"/>
+                    
+                    <TextBox Text="示例输入框" 
+                             Width="200"
+                             Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+            
+            <TextBlock Text="所有控件都会根据当前主题自动调整颜色。" 
+                       FontSize="12"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
+

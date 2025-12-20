@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BehaviorsSolution", "Behavi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FluentScrollviewerSolution", "FluentScrollviewerSolution\FluentScrollviewerSolution.csproj", "{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ColorSwitchSolution", "ColorSwitchSolution\ColorSwitchSolution.csproj", "{D36FD3C5-A0CD-42AE-BB0F-FF46BA2F28B9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{567F8A3D-B0C4-4319-8DA9-0BB0040ADAAD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D36FD3C5-A0CD-42AE-BB0F-FF46BA2F28B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D36FD3C5-A0CD-42AE-BB0F-FF46BA2F28B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D36FD3C5-A0CD-42AE-BB0F-FF46BA2F28B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D36FD3C5-A0CD-42AE-BB0F-FF46BA2F28B9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

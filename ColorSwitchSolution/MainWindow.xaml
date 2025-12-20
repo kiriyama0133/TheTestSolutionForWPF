@@ -1,0 +1,63 @@
+﻿<Window x:Class="ColorSwitchSolution.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ColorSwitchSolution"
+        xmlns:pages="clr-namespace:ColorSwitchSolution.Pages"
+        mc:Ignorable="d"
+        Title="主题切换演示 - ColorSwitchSolution" Height="600" Width="1000"
+        Background="{DynamicResource BackgroundBrush}">
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 顶部工具栏：主题切换按钮 -->
+        <Border Grid.Row="0" 
+                Padding="15,10"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0"
+                           Text="主题切换演示"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource ForegroundBrush}"/>
+                
+                <Button Grid.Column="1"
+                        Content="{Binding ThemeButtonText}"
+                        Command="{Binding ToggleThemeCommand}"
+                        MinWidth="150"
+                        Padding="15,8"/>
+            </Grid>
+        </Border>
+        
+        <!-- Tab 导航和内容区域 -->
+        <TabControl Grid.Row="1">
+            <TabItem Header="页面 1">
+                <pages:Page1/>
+            </TabItem>
+            
+            <TabItem Header="页面 2">
+                <pages:Page2/>
+            </TabItem>
+            
+            <TabItem Header="页面 3">
+                <pages:Page3/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
